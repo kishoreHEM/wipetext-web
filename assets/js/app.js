@@ -370,6 +370,14 @@ function bindSocketListeners() {
         setComposerState('ready');
         showSessionBanner();
 
+        // Mark all queued messages in this conversation as sent
+        if (activePeer && conversations[activePeer]) {
+            conversations[activePeer].messages.forEach(m => {
+                if (m.queued) delete m.queued;
+            });
+            renderMessages(activePeer);
+        }
+
         // Auto-send the message the user typed while the session was connecting
         if (_pendingMsg && client && activeRoomId) {
             client.sendTextMessage(JSON.stringify(_pendingMsg));
@@ -749,7 +757,7 @@ function insertMessageNode(msg) {
     if (!body) return;
 
     const row = document.createElement('div');
-    row.className = `msg-row ${msg.direction}`;
+    row.className = `msg-row ${msg.direction}${msg.queued ? ' msg-queued' : ''}`;
 
     const content = msg.content || msg.text || (msg.type === 'audio' ? '🎙 Voice message' : msg.type === 'image' ? '🖼 Image' : '');
 
