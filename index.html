@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WipeText | Anonymous Ephemeral Messaging</title>
+    <meta name="description" content="WipeText — end-to-end encrypted, identity-free messaging. No phone number, no email, no data stored." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- QR Code generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <!-- App styles -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════╗
+     ║  LANDING PAGE — shown before QR pairing         ║
+     ╚══════════════════════════════════════════════════╝ -->
+<div id="landing-page">
+
+    <!-- STICKY HEADER -->
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-link">
+                <span class="logo-mark">W</span>
+                <span class="logo-text">WipeText</span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#security" class="nav-link">Security</a>
+                <a href="#download" class="nav-link">Download</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="download-wrapper">
+                    <button class="btn btn-primary" id="download-trigger-btn">
+                        <i data-lucide="download" style="width:16px;height:16px;"></i>
+                        Download App
+                        <i data-lucide="chevron-down" style="width:14px;height:14px;margin-left:4px;"></i>
+                    </button>
+                    <div class="download-dropdown" id="download-dropdown">
+                        <a href="downloads/wipetext-preview.apk" class="dropdown-item" download>
+                            <i data-lucide="smartphone"></i> Android APK
+                        </a>
+                        <a href="#" class="dropdown-item dropdown-item-soon">
+                            <i data-lucide="monitor"></i> Windows <span class="soon-tag">Soon</span>
+                        </a>
+                        <a href="#" class="dropdown-item dropdown-item-soon">
+                            <i data-lucide="apple"></i> macOS <span class="soon-tag">Soon</span>
+                        </a>
+                    </div>
+                </div>
+                <button class="btn btn-outline" id="login-nav-btn">
+                    <i data-lucide="scan-qr-code" style="width:16px;height:16px;"></i>
+                    Open Web App
+                </button>
+                <button class="mobile-menu-toggle" id="menu-toggle-btn" aria-label="Menu">
+                    <i data-lucide="menu" id="menu-icon-state"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-container">
+            <div class="hero-text-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    Zero-Knowledge Architecture
+                </div>
+                <h1>Private Conversations<br /><span class="accent-text">Leave No Trace</span></h1>
+                <p class="hero-subtitle">
+                    End-to-end encrypted messaging with no phone numbers, no email, and no data retention. Your identity stays yours.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary large-btn" id="hero-download-btn">
+                        <i data-lucide="download" style="width:18px;height:18px;"></i>
+                        Download for Android
+                    </button>
+                    <button class="btn btn-ghost large-btn" id="hero-web-btn">
+                        <i data-lucide="monitor" style="width:18px;height:18px;"></i>
+                        Open Web App
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual-content">
+                <div class="floating-card c-voice">
+                    <div class="fc-icon"><i data-lucide="mic"></i></div>
+                    <div class="fc-body">
+                        <div class="fc-label">Encrypted Call</div>
+                        <div class="fc-sub">Signal level active</div>
+                    </div>
+                    <div class="waveform"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="floating-card c-passport">
+                    <div class="fc-icon"><i data-lucide="shield-check"></i></div>
+                    <div class="fc-body">
+                        <div class="fc-label">ID Passport</div>
+                        <div class="fc-sub">786-115-312</div>
+                    </div>
+                </div>
+                <div class="floating-card c-shred">
+                    <div class="fc-icon danger"><i data-lucide="trash-2"></i></div>
+                    <div class="fc-body">
+                        <div class="fc-label">Auto-Shredded</div>
+                        <div class="fc-sub">Session wiped</div>
+                    </div>
+                </div>
+                <div class="floating-card c-device">
+                    <div class="fc-icon"><i data-lucide="laptop"></i></div>
+                    <div class="fc-body">
+                        <div class="fc-label">Web Companion</div>
+                        <div class="fc-sub">Linked &amp; synced</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-tag">Core Features</div>
+            <h2 class="section-title">Built for the privacy-first generation</h2>
+            <p class="section-subtitle">No servers. No logs. No compromise.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="key"></i></div>
+                    <h3>X25519 Key Exchange</h3>
+                    <p>Every session derives fresh ephemeral keys. The server never sees plaintext.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="user-x"></i></div>
+                    <h3>Zero Identity</h3>
+                    <p>No email, phone, or account required. You are a 9-digit anonymous address.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="trash-2"></i></div>
+                    <h3>Instant Shred</h3>
+                    <p>All messages evaporate from RAM the moment a session closes. No persistence.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="video"></i></div>
+                    <h3>E2E Video &amp; Voice</h3>
+                    <p>End-to-end encrypted WebRTC calls without a call server in the middle.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="laptop"></i></div>
+                    <h3>Web Companion</h3>
+                    <p>Scan a QR code to instantly mirror your device on any browser. No install.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="wifi-off"></i></div>
+                    <h3>No Cloud Storage</h3>
+                    <p>No S3 buckets, no message databases. Everything stays in device memory only.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="workflow-section" id="how-it-works">
+        <div class="section-container">
+            <div class="section-tag">How It Works</div>
+            <h2 class="section-title">Zero setup, maximum privacy</h2>
+            <div class="workflow-grid">
+                <div class="workflow-step">
+                    <div class="step-number">01</div>
+                    <h3>Install &amp; Launch</h3>
+                    <p>Download the Android app. No sign-up, no phone number. You receive a permanent anonymous ID instantly.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">02</div>
+                    <h3>Share Your Address</h3>
+                    <p>Share your 9-digit ID with the people you trust. Add them to your secure contact list.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">03</div>
+                    <h3>Connect &amp; Chat</h3>
+                    <p>Initiate a session. Keys are exchanged. Messages flow through encrypted channels only.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">04</div>
+                    <h3>Wipe &amp; Leave</h3>
+                    <p>End the session. All data in RAM is instantly destroyed with no recovery possible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY SECTION -->
+    <section class="security-section" id="security">
+        <div class="section-container">
+            <div class="security-split">
+                <div class="security-left">
+                    <div class="section-tag">Security</div>
+                    <h2 class="section-title">Military-grade architecture</h2>
+                    <p class="section-subtitle">Designed so even WipeText's own infrastructure can't read your messages.</p>
+                    <ul class="security-list">
+                        <li><i data-lucide="check-circle-2"></i> X25519 Diffie-Hellman key exchange</li>
+                        <li><i data-lucide="check-circle-2"></i> XSalsa20-Poly1305 message encryption (TweetNaCl)</li>
+                        <li><i data-lucide="check-circle-2"></i> Zero message persistence on server</li>
+                        <li><i data-lucide="check-circle-2"></i> RAM-only session keys wiped on exit</li>
+                        <li><i data-lucide="check-circle-2"></i> WebRTC P2P calls, no media relay</li>
+                        <li><i data-lucide="check-circle-2"></i> Permanent IDs stored only on your device</li>
+                    </ul>
+                </div>
+                <div class="security-right">
+                    <div class="security-terminal">
+                        <div class="terminal-header">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="terminal-title">wipetext-crypto.js</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="t-line"><span class="t-comment">// X25519 Ephemeral Key Exchange</span></div>
+                            <div class="t-line"><span class="t-keyword">const</span> keyPair = <span class="t-fn">generateKeyPair</span>();</div>
+                            <div class="t-line"><span class="t-keyword">const</span> shared = <span class="t-fn">computeSharedSecret</span>(</div>
+                            <div class="t-line">&nbsp;&nbsp;keyPair.secretKey, peerPublicKey</div>
+                            <div class="t-line">);</div>
+                            <div class="t-line">&nbsp;</div>
+                            <div class="t-line"><span class="t-comment">// XSalsa20-Poly1305 Encryption</span></div>
+                            <div class="t-line"><span class="t-keyword">const</span> { ciphertext, nonce } =</div>
+                            <div class="t-line">&nbsp;&nbsp;<span class="t-fn">encryptMessage</span>(plaintext, shared);</div>
+                            <div class="t-line">&nbsp;</div>
+                            <div class="t-line"><span class="t-comment">// Keys wiped on session end</span></div>
+                            <div class="t-line">keyPair = <span class="t-keyword">null</span>; shared = <span class="t-keyword">null</span>;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand-column">
+                    <div class="footer-logo"><span class="logo-mark">W</span> WipeText</div>
+                    <p class="footer-tagline">The last messenger you'll trust.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-btn" aria-label="GitHub"><i data-lucide="github"></i></a>
+                        <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-nav-column">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#security">Security</a>
+                    <a href="#download">Download</a>
+                </div>
+                <div class="footer-nav-column">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms</a>
+                </div>
+                <div class="footer-nav-column">
+                    <h4>Connect</h4>
+                    <a href="#">GitHub</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 WipeText. All messages self-destruct.</p>
+            </div>
+        </div>
+    </footer>
+</div><!-- end #landing-page -->
+
+<!-- ╔══════════════════════════════════════════════════╗
+     ║  QR LOGIN MODAL — triggered by "Open Web App"   ║
+     ╚══════════════════════════════════════════════════╝ -->
+<div id="auth-view" class="auth-overlay hidden">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <div class="auth-logo"><span class="logo-mark">W</span> WipeText</div>
+            <button class="modal-close-btn" id="auth-cancel-btn" aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <h2>Open Web Companion</h2>
+        <p class="auth-subtitle">Scan this QR code with your WipeText mobile app to instantly mirror your device here.</p>
+
+        <div class="qr-canvas-box">
+            <div id="qr-loading-spinner" class="spinner"></div>
+            <div id="qrcode-target"></div>
+        </div>
+
+        <div class="auth-status-container">
+            <div class="status-pulse-dot"></div>
+            <span class="status-pulse-text" id="auth-status-text">Waiting for device scan…</span>
+        </div>
+
+        <div class="auth-steps">
+            <div class="auth-step"><span class="step-n">1</span> Open WipeText on your phone</div>
+            <div class="auth-step"><span class="step-n">2</span> Tap the QR icon in the top bar</div>
+            <div class="auth-step"><span class="step-n">3</span> Tap <strong>Link Web Device</strong> and scan</div>
+        </div>
+
+        <div class="auth-footer-notice">
+            <i data-lucide="lock" class="notice-icon"></i>
+            <span>Your private keys remain on your device. Only an anonymous session token is exchanged.</span>
+        </div>
+        <button class="btn btn-outline modal-cancel-btn" id="auth-cancel-btn-bottom">Cancel</button>
+    </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════╗
+     ║  WEB COMPANION APP — shown after QR pairing     ║
+     ╚══════════════════════════════════════════════════╝ -->
+<div id="companion-app" class="hidden">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-mark">W</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="sidebar-btn active" data-tab="chats" title="Chats" id="tab-chats">
+                <i data-lucide="message-square"></i>
+                <span class="sidebar-badge hidden" id="chats-badge">0</span>
+            </button>
+            <button class="sidebar-btn" data-tab="calls" title="Calls" id="tab-calls">
+                <i data-lucide="phone"></i>
+            </button>
+            <button class="sidebar-btn" data-tab="devices" title="Linked Devices" id="tab-devices">
+                <i data-lucide="laptop"></i>
+            </button>
+            <button class="sidebar-btn" data-tab="profile" title="My Profile" id="tab-profile">
+                <i data-lucide="user-circle-2"></i>
+            </button>
+            <button class="sidebar-btn" data-tab="settings" title="Settings" id="tab-settings">
+                <i data-lucide="settings"></i>
+            </button>
+        </nav>
+
+        <button class="sidebar-btn sidebar-unlink" id="unlink-btn" title="Unlink & Logout">
+            <i data-lucide="log-out"></i>
+        </button>
+    </aside>
+
+    <!-- CHAT LIST PANEL -->
+    <div class="panel-list" id="panel-list">
+
+        <!-- CHATS TAB -->
+        <div class="tab-panel active" id="panel-chats">
+            <div class="panel-header">
+                <h2>Chats</h2>
+                <button class="icon-btn new-chat-icon-btn" id="new-chat-btn" title="Start a new secure conversation">
+                    <i data-lucide="edit-3"></i>
+                </button>
+            </div>
+            <div class="search-bar-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" class="search-input" id="chat-search-input" placeholder="Search conversations…" />
+            </div>
+            <div class="contact-list" id="contact-list">
+                <div class="list-empty-state" id="list-empty-state">
+                    <i data-lucide="message-square-dashed"></i>
+                    <p>No conversations yet.<br/>Start your first secure encrypted conversation.</p>
+                    <button class="btn btn-primary" id="list-empty-new-chat-btn" style="margin-top:8px;font-size:0.85rem;padding:10px 20px;">
+                        <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                        New Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALLS TAB -->
+        <div class="tab-panel hidden" id="panel-calls">
+            <div class="panel-header">
+                <h2>Calls</h2>
+            </div>
+            <div class="list-empty-state" style="margin-top:40px;">
+                <i data-lucide="phone-missed"></i>
+                <p>No recent calls.<br/>Start a call from an open conversation.</p>
+            </div>
+        </div>
+
+        <!-- DEVICES TAB -->
+        <div class="tab-panel hidden" id="panel-devices">
+            <div class="panel-header">
+                <h2>Linked Devices</h2>
+            </div>
+            <div class="device-card active-device">
+                <div class="device-icon"><i data-lucide="monitor-check"></i></div>
+                <div class="device-info">
+                    <div class="device-name">This Browser</div>
+                    <div class="device-meta" id="device-browser-label">Chrome · macOS</div>
+                    <div class="device-linked">Linked <span id="device-linked-time">Just now</span></div>
+                </div>
+                <div class="device-status-dot online"></div>
+            </div>
+            <div class="device-encryption-badge">
+                <i data-lucide="shield-check"></i>
+                Encryption Verified · Last sync: <span id="last-sync-label">A few seconds ago</span>
+            </div>
+            <button class="btn btn-danger-outline full-width" id="settings-unlink-btn">
+                <i data-lucide="link-2-off"></i> Unlink This Device
+            </button>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div class="tab-panel hidden" id="panel-profile">
+            <div class="panel-header">
+                <h2>My Profile</h2>
+            </div>
+            <div class="profile-card">
+                <div class="profile-avatar-lg" id="profile-avatar-lg">?</div>
+                <div class="profile-display-name" id="profile-display-name">—</div>
+                <div class="profile-peer-id badge" id="profile-peer-id">—</div>
+                <div class="profile-bio" id="profile-bio"></div>
+            </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div class="tab-panel hidden" id="panel-settings">
+            <div class="panel-header">
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-section">
+                <div class="settings-label">Security</div>
+                <div class="settings-row">
+                    <i data-lucide="shield"></i>
+                    <span>End-to-End Encryption</span>
+                    <span class="settings-value accent">Always On</span>
+                </div>
+                <div class="settings-row">
+                    <i data-lucide="clock"></i>
+                    <span>Message Retention</span>
+                    <span class="settings-value">Session Only</span>
+                </div>
+            </div>
+            <div class="settings-section">
+                <div class="settings-label">Session</div>
+                <div class="settings-row clickable" id="settings-unlink-btn-2">
+                    <i data-lucide="log-out" style="color:var(--accent-danger)"></i>
+                    <span style="color:var(--accent-danger)">Unlink This Device</span>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end .panel-list -->
+
+    <!-- CHAT PANEL -->
+    <main class="chat-area" id="chat-area">
+
+        <!-- DEFAULT EMPTY STATE -->
+        <div class="chat-empty-state" id="chat-empty-state">
+            <div class="empty-logo"><span class="logo-mark">W</span></div>
+            <h2>WipeText Web</h2>
+            <p>No conversations yet.<br/>Enter a Peer ID to start your first secure session.</p>
+            <button class="btn btn-primary" id="chat-empty-new-chat-btn" style="margin-top:8px;">
+                <i data-lucide="plus" style="width:17px;height:17px;"></i>
+                Start Secure Conversation
+            </button>
+            <div class="security-chips">
+                <span class="chip"><i data-lucide="lock"></i> E2E Encrypted</span>
+                <span class="chip"><i data-lucide="trash-2"></i> Auto-Shred</span>
+                <span class="chip"><i data-lucide="user-x"></i> No Identity</span>
+            </div>
+        </div>
+
+        <!-- ACTIVE CONVERSATION (hidden until contact selected) -->
+        <div class="chat-view hidden" id="chat-view">
+
+            <!-- CHAT HEADER -->
+            <div class="chat-header" id="chat-header">
+                <div class="chat-header-left">
+                    <div class="chat-avatar" id="chat-avatar">?</div>
+                    <div class="chat-peer-info">
+                        <div class="chat-peer-name" id="chat-peer-name">—</div>
+                        <div class="chat-peer-status" id="chat-peer-status">
+                            <span class="status-dot-sm" id="chat-status-dot"></span>
+                            <span id="chat-status-text">Offline</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-header-right">
+                    <div class="encrypted-badge">
+                        <i data-lucide="shield-check"></i>
+                        <span class="hidden-mobile">Verified Secure</span>
+                    </div>
+                    <button class="icon-btn" id="voice-call-btn" title="Voice call">
+                        <i data-lucide="phone"></i>
+                    </button>
+                    <button class="icon-btn" id="video-call-btn" title="Video call">
+                        <i data-lucide="video"></i>
+                    </button>
+                    <button class="icon-btn" id="chat-more-btn" title="More options">
+                        <i data-lucide="more-vertical"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MESSAGE BODY -->
+            <div class="message-body" id="message-body">
+                <div class="session-start-banner" id="session-start-banner" style="display:none;">
+                    <i data-lucide="lock"></i> Session secured · Messages are end-to-end encrypted
+                </div>
+                <div class="typing-indicator hidden" id="typing-indicator">
+                    <div class="typing-dots"><span></span><span></span><span></span></div>
+                    <span class="typing-label" id="typing-label">typing…</span>
+                </div>
+            </div>
+
+            <!-- COMPOSER -->
+            <div class="composer" id="composer">
+                <div class="composer-waiting hidden" id="composer-waiting">
+                    <i data-lucide="loader-2" class="spin-icon"></i>
+                    <span id="composer-status-text">Connecting…</span>
+                </div>
+                <div class="composer-row" id="composer-row">
+                    <button class="icon-btn" id="emoji-btn" title="Emoji"><i data-lucide="smile"></i></button>
+                    <button class="icon-btn" id="attach-btn" title="Attach"><i data-lucide="paperclip"></i></button>
+                    <input type="text" class="message-input" id="message-input" placeholder="Type a secure message…" autocomplete="off" />
+                    <button class="icon-btn" id="voice-msg-btn" title="Voice message"><i data-lucide="mic"></i></button>
+                    <button class="send-btn" id="send-btn" title="Send">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div><!-- end .chat-view -->
+
+    </main><!-- end .chat-area -->
+
+    <!-- INCOMING CALL NOTIFICATION BANNER -->
+    <div class="incoming-call-banner hidden" id="incoming-call-banner">
+        <div class="incoming-call-info">
+            <div class="ic-avatar" id="ic-avatar">?</div>
+            <div>
+                <div class="ic-name" id="ic-caller-name">Unknown</div>
+                <div class="ic-type" id="ic-call-type">Incoming encrypted call…</div>
+            </div>
+        </div>
+        <div class="incoming-call-actions">
+            <button class="call-action-btn reject" id="reject-incoming-btn" title="Reject"><i data-lucide="phone-off"></i></button>
+            <button class="call-action-btn accept" id="accept-incoming-btn" title="Accept"><i data-lucide="phone"></i></button>
+        </div>
+    </div>
+
+    <!-- VOICE CALL OVERLAY -->
+    <div class="call-overlay hidden" id="call-overlay">
+        <div class="call-overlay-bg"></div>
+        <div class="call-overlay-card">
+            <div class="co-avatar" id="co-avatar">?</div>
+            <div class="co-name" id="co-peer-name">—</div>
+            <div class="co-status" id="co-status-text">Connecting…</div>
+            <div class="co-timer" id="call-timer">0:00</div>
+            <div class="co-controls">
+                <button class="co-btn" id="co-mute-btn" title="Mute"><i data-lucide="mic"></i></button>
+                <button class="co-btn end" id="co-end-btn" title="End call"><i data-lucide="phone-off"></i></button>
+                <button class="co-btn" id="co-speaker-btn" title="Speaker"><i data-lucide="volume-2"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO CALL OVERLAY -->
+    <div class="video-overlay hidden" id="video-overlay">
+        <video id="remote-video" class="remote-video" autoplay playsinline></video>
+        <div class="local-video-pip" id="local-video-pip">
+            <video id="local-video" autoplay muted playsinline></video>
+        </div>
+        <div class="video-header">
+            <div class="video-peer-name" id="video-peer-name">—</div>
+            <div class="video-timer" id="video-timer">0:00</div>
+        </div>
+        <div class="video-controls">
+            <button class="vc-btn" id="vc-mute-btn" title="Mute audio"><i data-lucide="mic"></i></button>
+            <button class="vc-btn" id="vc-cam-btn" title="Toggle camera"><i data-lucide="video"></i></button>
+            <button class="vc-btn end" id="vc-end-btn" title="End call"><i data-lucide="phone-off"></i></button>
+            <button class="vc-btn" id="vc-fullscreen-btn" title="Fullscreen"><i data-lucide="maximize-2"></i></button>
+        </div>
+    </div>
+
+</div><!-- end #companion-app -->
+
+<!-- ╔══════════════════════════════════════════════════╗
+     ║  NEW CHAT MODAL                                  ║
+     ╚══════════════════════════════════════════════════╝ -->
+<div id="new-chat-modal" class="nc-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="nc-modal-title">
+    <div class="nc-modal-card">
+        <div class="nc-modal-header">
+            <div class="nc-modal-title-group">
+                <div class="nc-icon"><i data-lucide="shield-check"></i></div>
+                <h2 id="nc-modal-title">Start Secure Conversation</h2>
+            </div>
+            <button class="modal-close-btn" id="nc-close-btn" aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <p class="nc-modal-subtitle">Enter the permanent Peer ID of the person you want to reach. No phone number or email needed.</p>
+
+        <div class="nc-form">
+            <div class="nc-field">
+                <label class="nc-label" for="nc-peer-id-input">Permanent Peer ID <span class="nc-required">*</span></label>
+                <div class="nc-input-wrapper">
+                    <i data-lucide="fingerprint" class="nc-input-icon"></i>
+                    <input
+                        type="text"
+                        id="nc-peer-id-input"
+                        class="nc-input"
+                        placeholder="e.g. 786-115-312"
+                        maxlength="11"
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                </div>
+                <div class="nc-hint" id="nc-peer-id-hint">9-digit address in XXX-XXX-XXX format</div>
+            </div>
+
+            <div class="nc-field">
+                <label class="nc-label" for="nc-name-input">Display Name <span class="nc-optional">(optional)</span></label>
+                <div class="nc-input-wrapper">
+                    <i data-lucide="user" class="nc-input-icon"></i>
+                    <input
+                        type="text"
+                        id="nc-name-input"
+                        class="nc-input"
+                        placeholder="Give this contact a name"
+                        maxlength="40"
+                        autocomplete="off"
+                    />
+                </div>
+            </div>
+
+            <!-- Status feedback area -->
+            <div class="nc-status hidden" id="nc-status">
+                <div class="nc-status-inner" id="nc-status-inner">
+                    <i data-lucide="loader-2" class="nc-spinner" id="nc-status-icon"></i>
+                    <span id="nc-status-text">Checking…</span>
+                </div>
+            </div>
+
+            <!-- Offline warning -->
+            <div class="nc-offline-box hidden" id="nc-offline-box">
+                <i data-lucide="wifi-off"></i>
+                <div>
+                    <div class="nc-offline-title">Peer is currently offline</div>
+                    <div class="nc-offline-sub">They will receive your request when they reconnect.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nc-modal-actions">
+            <button class="btn btn-outline" id="nc-cancel-btn">Cancel</button>
+            <button class="btn btn-primary" id="nc-connect-btn">
+                <i data-lucide="zap" style="width:15px;height:15px;"></i>
+                Connect
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="assets/js/crypto.js"></script>
+<script src="assets/js/socket-client.js"></script>
+<script src="assets/js/app.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
