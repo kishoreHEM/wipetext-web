@@ -12,8 +12,9 @@
 // ═══════════════════════════════════════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════════════════════════════════════
-let SERVER_URL = window.location.origin.replace(/^http/, 'ws');
+let SERVER_URL = 'wss://wipetext-backend-production.up.railway.app';
 if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    // Default to production backend for testing, or swap to ws://localhost:5500 for local backend development
     SERVER_URL = 'wss://wipetext-backend-production.up.railway.app';
 }
 
